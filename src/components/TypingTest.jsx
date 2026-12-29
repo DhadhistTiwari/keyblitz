@@ -17,11 +17,10 @@ function TypingTest() {
   const initialDuration = useRef(0);
   const startTime = useRef(null);
 
-
-
   let currentTime = 0;
   let n = 0;
   let startTyping = false;
+
   function handleTimeSelection(e) {
     const selectedTime = parseInt(e.target.value);
     initialDuration.current = selectedTime;
@@ -34,6 +33,7 @@ function TypingTest() {
       e.target.classList.add("active");
     }
   }
+
   function startTypingTest() {
     const selectedDifficulty = difficultySelect.current.value;
     const selectedTime = durationVal.current.textContent;
@@ -191,6 +191,7 @@ function TypingTest() {
       someText.current.textContent = selectedText;
     }
   }
+
   function reSet() {
     someText.current.textContent = "Some Text will appear here ...";
     typingInput.current.value = "";
@@ -202,6 +203,7 @@ function TypingTest() {
       btn.classList.remove("active")
     );
   }
+
   function showHideHelp() {
     if (helpDiv.current && n == 0) {
       helpDiv.current.style.display = 'flex';
@@ -211,6 +213,7 @@ function TypingTest() {
       n = 0;
     }
   }
+
   function wpmGenerator() {
     const typedText = typingInput.current.value.trim();
     const wordsTyped = typedText === "" ? 0 : typedText.split(/\s+/).filter(Boolean).length;
@@ -226,6 +229,7 @@ function TypingTest() {
       }
     }
   }
+
   function accuracyGenerator() {
     const target = someText.current.textContent.trim();
     const typed = typingInput.current.value.trim();
@@ -243,46 +247,49 @@ function TypingTest() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-gray-300 flex justify-center items-center">
-      <div className="w-full max-w-4xl bg-gray-500 rounded-lg shadow-lg overflow-hidden">
+    <div className="min-h-screen w-full bg-[#0D1117] text-[#F0F6FC] flex justify-center items-center px-3 py-5 sm:p-6">
+      <div className="w-full max-w-4xl bg-[#161B22] border border-gray-800 rounded-2xl shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="bg-gray-800 text-white p-6">
-          <h1 className="text-4xl font-bold text-center">
-            <span className="text-blue-500">Key</span>
-            <span className="text-yellow-500 ml-2">Blitz</span>
+        <div className="bg-[#0D1117] border-b border-gray-800 text-white px-4 py-5 sm:p-6">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-center tracking-tight">
+            <span className="text-[#2675FF]">Key</span>
+            <span className="text-[#F7C948] ml-1.5">Blitz</span>
           </h1>
-          <p className="text-xl font-bold text-orange-200 mt-2 text-center">
-            Let's test your typing speed ...
+          <p className="text-sm sm:text-lg font-medium text-gray-400 mt-1.5 text-center">
+            Let&apos;s test your typing speed ...
           </p>
         </div>
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6">
-          <div className="bg-blue-200 p-4 rounded-lg text-center">
-            <p className="text-4xl font-bold text-green-700" ref={wpmVal}>0</p>
-            <div className="text-gray-800 mt-1">Words/Min(WPM)</div>
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 p-4 sm:p-6">
+          <div className="bg-[#0D1117] border border-gray-800 p-3 sm:p-4 rounded-xl text-center">
+            <p className="text-2xl sm:text-4xl font-bold text-[#F7C948]" ref={wpmVal}>0</p>
+            <div className="text-gray-400 text-[11px] sm:text-sm mt-1">Words/Min(WPM)</div>
           </div>
-          <div className="bg-blue-200 p-4 rounded-lg text-center">
-            <p className="text-4xl font-bold text-orange-700" ref={accuracyVal}>0%</p>
-            <div className="text-gray-800 mt-1">Accuracy(%)</div>
+          <div className="bg-[#0D1117] border border-gray-800 p-3 sm:p-4 rounded-xl text-center">
+            <p className="text-2xl sm:text-4xl font-bold text-[#2675FF]" ref={accuracyVal}>0%</p>
+            <div className="text-gray-400 text-[11px] sm:text-sm mt-1">Accuracy(%)</div>
           </div>
-          <div className="bg-blue-200 p-4 rounded-lg text-center">
-            <span className="flex items-center justify-center"><p className="text-4xl font-bold text-red-700" ref={durationVal}>0</p><p className="mt-3 ml-1 font-bold">S</p></span>
-            <div className="text-gray-800 mt-1">Seconds Left</div>
+          <div className="bg-[#0D1117] border border-gray-800 p-3 sm:p-4 rounded-xl text-center">
+            <span className="flex items-baseline justify-center">
+              <p className="text-2xl sm:text-4xl font-bold text-emerald-400" ref={durationVal}>0</p>
+              <p className="ml-1 font-bold text-xs sm:text-base text-gray-300">S</p>
+            </span>
+            <div className="text-gray-400 text-[11px] sm:text-sm mt-1">Seconds Left</div>
           </div>
         </div>
 
         {/* Typing Controls */}
-        <div className="p-6 bg-gray-700 text-white">
-          <div className="mb-6 space-y-4">
-            <div className="flex justify-between items-center">
-              <span className="text-gray-200 font-bold">Select difficulty:</span>
+        <div className="px-4 pb-6 pt-2 sm:p-6 bg-[#161B22] text-white">
+          <div className="mb-5 space-y-3.5 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span className="text-gray-200 font-bold text-sm sm:text-base">Select difficulty:</span>
               <select
                 name="difficulty"
                 id="difficulty"
                 ref={difficultySelect}
-                className="px-8 py-2 font-semibold rounded-md bg-blue-500 text-white hover:text-black transition duration-300 ease-in-out"
+                className="w-full sm:w-auto px-4 sm:px-8 py-2.5 sm:py-2 font-semibold rounded-lg bg-[#0D1117] border border-gray-700 text-white focus:outline-none focus:border-[#2675FF] transition"
               >
                 <option value="Select">Select Difficulty</option>
                 <option value="easy">Easy</option>
@@ -291,19 +298,19 @@ function TypingTest() {
               </select>
             </div>
 
-            <div className="flex justify-between items-center">
-              <span className="text-gray-200 font-bold">Select duration:</span>
-              <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+              <span className="text-gray-200 font-bold text-sm sm:text-base">Select duration:</span>
+              <div className="grid grid-cols-3 sm:flex gap-2">
                 <button
-                  className="duration-btn font-semibold text-black bg-green-700 rounded px-3 p-1"
+                  className="duration-btn font-semibold text-[#0D1117] bg-emerald-400 hover:bg-emerald-300 rounded-lg px-3 py-2 sm:py-1 transition"
                   onClick={handleTimeSelection} value={30}
                 >30s</button>
                 <button
-                  className="duration-btn font-semibold text-black bg-orange-500 rounded px-4 p-1"
+                  className="duration-btn font-semibold text-[#0D1117] bg-[#F7C948] hover:bg-yellow-300 rounded-lg px-4 py-2 sm:py-1 transition"
                   onClick={handleTimeSelection} value={60}
                 >60s</button>
                 <button
-                  className="duration-btn font-bold text-black bg-red-400 text-2xl rounded px-5 p-1"
+                  className="duration-btn font-bold text-white bg-[#2675FF] hover:bg-blue-500 text-lg sm:text-xl rounded-lg px-5 py-1.5 sm:py-0.5 transition"
                   onClick={handleTimeSelection} value={0}
                 >∞</button>
               </div>
@@ -311,8 +318,10 @@ function TypingTest() {
           </div>
 
           {/* Text Display Box */}
-          <div className="typing-text select-none bg-gray-400 p-4 rounded-lg border
-           border-blue-400 mb-4 text-black font-semibold" id="text-display" ref={someText}
+          <div
+            className="typing-text select-none bg-[#0D1117] p-4 sm:p-5 rounded-xl border border-gray-700 mb-4 text-[#F0F6FC] text-sm sm:text-lg leading-relaxed font-medium"
+            id="text-display"
+            ref={someText}
           >
             Some Text will appear here ...
           </div>
@@ -321,7 +330,7 @@ function TypingTest() {
           <div className="relative">
             <textarea
               id="typing-input"
-              className="w-full p-4 border-1 bg-gray-600 border-yellow-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full p-3.5 sm:p-4 border bg-[#0D1117] text-[#F0F6FC] placeholder-gray-500 border-[#F7C948]/70 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2675FF] resize-none text-sm sm:text-base"
               rows="4"
               placeholder="Start typing here when the test begins..."
               disabled
@@ -330,63 +339,77 @@ function TypingTest() {
               onKeyDown={accuracyGenerator}
             />
           </div>
+
           {/* Help Div */}
           <div
-            className="helpDiv flex flex-col bg-red-300 border-2 p-4 pt-2 rounded-lg border-black w-full sm:w-4/5 md:w-3/5 lg:w-1/2 xl:w-2/4
-             font-semibold max-h-[50vh] "
+            className="helpDiv flex flex-col bg-[#0D1117] border-2 p-4 sm:p-5 pt-3 rounded-2xl border-[#F7C948] w-full sm:w-4/5 md:w-3/5 font-medium max-h-[65vh] overflow-y-auto mt-4 shadow-2xl"
             id="helpModal"
             ref={helpDiv}
+            style={{ display: 'none' }}
           >
-            <p className="text-gray-800 mt-2 mb-1 font-bold text-2xl text-center">
-              --  Help & Instructions --
+            <p className="text-[#F7C948] mt-1 mb-2 font-bold text-xl sm:text-2xl text-center">
+              -- Help &amp; Instructions --
             </p>
 
-            <ol className="list-inside list-[lower-roman] space-y-2 text-black ml-4 text-sm sm:text-base">
+            <ol className="list-inside list-[lower-roman] space-y-2 text-gray-200 ml-1 sm:ml-4 text-xs sm:text-base">
               <li>
-                Select a <span className="font-bold">difficulty</span> and a{" "}
-                <span className="font-bold">duration</span>.
+                Select a <span className="font-bold text-white">difficulty</span> and a{" "}
+                <span className="font-bold text-white">duration</span>.
               </li>
               <li>
-                Click the <span className="font-bold">"Start"</span> button to begin the test.
+                Click the <span className="font-bold text-white">&quot;Start&quot;</span> button to begin the test.
               </li>
               <li>Type the text that appears on the screen as accurately as possible.</li>
               <li>
-                Click the <span className="font-bold">"Reset"</span> button anytime to restart
+                Click the <span className="font-bold text-white">&quot;Reset&quot;</span> button anytime to restart
                 the test.
               </li>
               <li>Good luck and have fun!</li>
             </ol>
 
-            <p className="text-xl font-bold text-orange-600 text-center mt-3 mb-1">
+            <p className="text-lg sm:text-xl font-bold text-[#2675FF] text-center mt-3 mb-1">
               Typing Tips:
             </p>
-            <ul className="list-disc list-inside text-black space-y-1 ml-4 text-sm sm:text-base">
+            <ul className="list-disc list-inside text-gray-300 space-y-1 ml-1 sm:ml-4 text-xs sm:text-base">
               <li>Keep your fingers on the home row: A S D F (left) and J K L ; (right).</li>
               <li>Use all fingers and avoid looking at the keyboard.</li>
               <li>Maintain a straight posture and keep wrists relaxed.</li>
               <li>Accuracy is more important than speed. Speed will improve over time.</li>
             </ul>
 
-            <p className="text-xl font-bold text-orange-600 text-center mt-3 mb-1">
+            <p className="text-lg sm:text-xl font-bold text-[#2675FF] text-center mt-3 mb-1">
               Scoring Info:
             </p>
-            <ul className="list-disc list-inside text-black space-y-1 ml-4 text-sm sm:text-base">
+            <ul className="list-disc list-inside text-gray-300 space-y-1 ml-1 sm:ml-4 text-xs sm:text-base">
               <li>
-                <span className="font-semibold">WPM (Words Per Minute):</span> Based on how
+                <span className="font-semibold text-white">WPM (Words Per Minute):</span> Based on how
                 many correct words you typed per minute.
               </li>
               <li>
-                <span className="font-semibold">Accuracy:</span> Calculated from the number of
+                <span className="font-semibold text-white">Accuracy:</span> Calculated from the number of
                 correct characters compared to the total typed.
               </li>
               <li>
-                <span className="font-semibold">Mistakes:</span> Any wrong characters reduce
+                <span className="font-semibold text-white">Mistakes:</span> Any wrong characters reduce
                 accuracy and WPM.
               </li>
             </ul>
 
+            <div className="mt-4 pt-3 border-t border-gray-800 text-center text-xs sm:text-sm text-gray-300">
+              <p className="mb-1.5 text-gray-400">Developer Portfolio:</p>
+              <a
+                href="https://dhadhist-tiwari.dt-m.workers.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#161B22] border border-[#2675FF] text-[#F7C948] font-bold hover:bg-[#2675FF] hover:text-white transition"
+              >
+                <span>dhadhist-tiwari.dt-m.workers.dev</span>
+                <i className="fa fa-external-link"></i>
+              </a>
+            </div>
+
             <button
-              className="text-lg bg-red-400 text-black font-bold p-2 mt-4 mb-2 hover:bg-red-700 rounded-lg "
+              className="text-sm sm:text-base bg-[#F7C948] text-[#0D1117] font-bold p-2.5 mt-4 mb-1 hover:bg-yellow-300 rounded-xl transition"
               onClick={showHideHelp}
             >
               Close
@@ -395,10 +418,10 @@ function TypingTest() {
           </div>
 
           {/* Buttons */}
-          <div className="mt-6 flex flex-wrap gap-2 justify-center space-x-3">
+          <div className="mt-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 justify-center">
             <button
               id="start-btn"
-              className="px-7 py-3 bg-green-400 text-black rounded-lg font-bold hover:bg-green-700 transition-colors flex items-center space-x-2"
+              className="px-4 sm:px-7 py-3 bg-emerald-400 text-[#0D1117] rounded-xl font-bold hover:bg-emerald-300 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base"
               ref={startBtn}
               onClick={startTypingTest}
             >
@@ -407,7 +430,7 @@ function TypingTest() {
             </button>
             <button
               id="reset-btn"
-              className="px-7 py-3 bg-orange-400 text-black rounded-lg font-bold hover:bg-orange-700 transition-colors flex items-center space-x-2"
+              className="px-4 sm:px-7 py-3 bg-[#F7C948] text-[#0D1117] rounded-xl font-bold hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base"
               ref={resetBtn}
               onClick={reSet}
             >
@@ -416,7 +439,7 @@ function TypingTest() {
             </button>
             <button
               id="start-btn"
-              className="endbtn px-7 py-3 bg-red-400 text-black rounded-lg font-bold hover:bg-red-700 transition-colors flex items-center space-x-2"
+              className="endbtn px-4 sm:px-7 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base"
               ref={endBtn}
               onClick={endTypingTest}
             >
@@ -425,12 +448,12 @@ function TypingTest() {
             </button>
             <button
               id="help-btn"
-              className="px-7 py-3 text-center text-white rounded-lg font-bold  flex items-center space-x-2"
+              className="px-4 sm:px-7 py-3 text-center text-gray-200 hover:text-[#F7C948] bg-[#0D1117] border border-gray-700 rounded-xl font-bold flex items-center justify-center gap-2 text-sm sm:text-base transition"
               ref={helpBtn}
               onClick={showHideHelp}
             >
               <i className="fa fa-question-circle"></i>
-              <span className='hover:text-gray-900 hover:underline'>Help</span>
+              <span>Help</span>
             </button>
           </div>
         </div>
